@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación Capilar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F9F4EE;
+    --warm-white: #FDF9F5;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --brown-dark: #2C1A0E;
+    --brown-mid: #5C3D1E;
+    --brown-light: #A0785A;
+    --rose: #D4937A;
+    --sage: #8A9E8C;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--brown-dark);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(212,147,122,0.08) 0%, transparent 50%);
+  }
+
+  .page-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 52px;
+    position: relative;
+  }
+
+  .header::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    margin: 0 auto 20px;
+  }
+
+  .header-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 1.1;
+    color: var(--brown-dark);
+    margin-bottom: 10px;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--brown-mid);
+  }
+
+  .header-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--brown-light);
+    letter-spacing: 0.05em;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px auto 0;
+    width: fit-content;
+  }
+
+  .ornament-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+
+  .ornament-line.right {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+
+  .ornament-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* CLIENT INFO */
+  .client-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 32px 36px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .client-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--brown-mid);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-group.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+  }
+
+  input[type="text"], input[type="date"], input[type="tel"], textarea, select {
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--brown-dark);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 2px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="date"]:focus,
+  input[type="tel"]:focus,
+  textarea:focus,
+  select:focus {
+    border-bottom-color: var(--gold);
+  }
+
+  textarea {
+    resize: none;
+    min-height: 60px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    min-width: 20px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--brown-dark);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* QUESTION BLOCK */
+  .question-block {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 22px 28px;
+    margin-bottom: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .question-block:focus-within {
+    border-color: rgba(201,168,76,0.5);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.08);
+  }
+
+  .question-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--brown-dark);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .question-hint {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--brown-light);
+    font-style: italic;
+    margin-bottom: 14px;
+    margin-top: -10px;
+  }
+
+  /* OPTIONS */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .option-label:hover {
+    background: rgba(201,168,76,0.05);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  input[type="radio"], input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    border: 1px solid var(--gold);
+    margin-top: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  input[type="radio"] { border-radius: 50%; }
+
+  input[type="radio"]:checked,
+  input[type="checkbox"]:checked {
+    background: var(--gold);
+  }
+
+  input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 9px;
+    color: white;
+    font-weight: 700;
+  }
+
+  input[type="radio"]:checked + .option-text,
+  input[type="checkbox"]:checked + .option-text {
+    color: var(--brown-mid);
+    font-weight: 400;
+  }
+
+  .option-label:has(input:checked) {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+
+  .option-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--brown-mid);
+    line-height: 1.5;
+    transition: color 0.2s;
+  }
+
+  /* SCALE */
+  .scale-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .scale-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--brown-light);
+    letter-spacing: 0.05em;
+    padding: 0 2px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold) 0%, var(--border) 0%);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--warm-white);
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    background: var(--gold);
+  }
+
+  .scale-value {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gold);
+    min-width: 20px;
+    text-align: center;
+  }
+
+  /* RESULT AREA */
+  .result-section {
+    background: var(--brown-dark);
+    border-radius: 2px;
+    padding: 36px 40px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+    display: none;
+  }
+
+  .result-section.visible {
+    display: block;
+    animation: fadeUp 0.6s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--rose), transparent);
+  }
+
+  .result-label {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .result-type {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .result-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(249,244,238,0.7);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    max-width: 560px;
+  }
+
+  .result-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .result-tag {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 5px 14px;
+    border-radius: 1px;
+  }
+
+  .recommendations-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .recommendations-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .recommendations-list li {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(249,244,238,0.65);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .recommendations-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* BUTTONS */
+  .actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--brown-dark);
+    background: var(--gold);
+    border: none;
+    padding: 14px 36px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 1px;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 14px 36px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 1px;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--brown-mid);
+  }
+
+  .btn-print {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: transparent;
+    border: 1px solid rgba(249,244,238,0.2);
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 1px;
+    margin-top: 24px;
+  }
+
+  .btn-print:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* PROGRESS */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--rose));
+    transition: width 0.4s ease;
+    z-index: 100;
+    width: 0%;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--brown-light);
+    margin-top: 48px;
+    letter-spacing: 0.05em;
+  }
+
+  .required-star {
+    color: var(--rose);
+    margin-left: 2px;
+  }
+
+  @media (max-width: 540px) {
+    .fields-grid { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+    .client-card { padding: 24px 20px; }
+    .question-block { padding: 18px 20px; }
+    .result-section { padding: 28px 24px; }
+  }
+
+  @media print {
+    .progress-bar, .actions, .btn-print { display: none; }
+    body { background: white; }
+    .result-section { background: #f0ebe4; color: var(--brown-dark); }
+    .result-type, .recommendations-title { color: var(--brown-dark); }
+    .result-label { color: var(--brown-mid); }
+    .result-desc, .recommendations-list li { color: var(--brown-mid); }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-label">Ficha Técnica Profesional</div>
+    <h1>Evaluación <em>Capilar</em></h1>
+    <div class="header-sub">Diagnóstico personalizado del tipo y condición del cabello</div>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-dot"></div>
+      <div class="ornament-line right"></div>
+    </div>
+  </div>
+
+  <!-- CLIENT INFO -->
+  <div class="client-card">
+    <div class="card-title">Datos del Cliente</div>
+    <div class="fields-grid">
+      <div class="field-group">
+        <label>Nombre completo <span class="required-star">*</span></label>
+        <input type="text" id="clientName" placeholder="Ej. María García López">
+      </div>
+      <div class="field-group">
+        <label>Fecha</label>
+        <input type="date" id="evalDate">
+      </div>
+      <div class="field-group">
+        <label>Edad</label>
+        <input type="text" id="clientAge" placeholder="Ej. 32 años">
+      </div>
+      <div class="field-group">
+        <label>Teléfono / Contacto</label>
+        <input type="tel" id="clientPhone" placeholder="+52 55 0000 0000">
+      </div>
+      <div class="field-group full">
+        <label>Estilista / Especialista</label>
+        <input type="text" id="stylistName" placeholder="Nombre del profesional a cargo">
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: STRUCTURE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <span class="section-title">Estructura y Forma</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cómo describirías la forma natural de tu cabello? <span class="required-star">*</span></div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="forma" value="liso"><span class="option-text">Liso — cae completamente recto sin ninguna onda</span></label>
+        <label class="option-label"><input type="radio" name="forma" value="ondulado"><span class="option-text">Ondulado — forma ondas suaves en forma de "S"</span></label>
+        <label class="option-label"><input type="radio" name="forma" value="rizado"><span class="option-text">Rizado — rizos definidos que rebotan al soltarse</span></label>
+        <label class="option-label"><input type="radio" name="forma" value="muy_rizado"><span class="option-text">Muy rizado — rizos muy cerrados o en espiral (tipo coily)</span></label>
+        <label class="option-label"><input type="radio" name="forma" value="afro"><span class="option-text">Afro / Kinky — textura muy apretada con patrón en zigzag</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cómo es el grosor de cada hebra de tu cabello?</div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="grosor" value="fino"><span class="option-text">Fino — casi no se siente entre los dedos, muy delgado</span></label>
+        <label class="option-label"><input type="radio" name="grosor" value="medio"><span class="option-text">Medio — grosor normal, equilibrado</span></label>
+        <label class="option-label"><input type="radio" name="grosor" value="grueso"><span class="option-text">Grueso — se nota claramente entre los dedos, robusto</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cuánto cabello tienes en total (densidad)?</div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="densidad" value="escasa"><span class="option-text">Escasa — se ve el cuero cabelludo fácilmente</span></label>
+        <label class="option-label"><input type="radio" name="densidad" value="media"><span class="option-text">Media — volumen normal, ni muy poco ni mucho</span></label>
+        <label class="option-label"><input type="radio" name="densidad" value="abundante"><span class="option-text">Abundante — mucho cabello, pesado y voluminoso</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: SCALP -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <span class="section-title">Cuero Cabelludo</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cómo se siente tu cuero cabelludo en general? <span class="required-star">*</span></div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="cuero" value="graso"><span class="option-text">Graso — produce mucho sebo, se ve brillante u opaco rápido</span></label>
+        <label class="option-label"><input type="radio" name="cuero" value="seco"><span class="option-text">Seco — a veces pica, siente tensión o produce caspa seca</span></label>
+        <label class="option-label"><input type="radio" name="cuero" value="normal"><span class="option-text">Normal — equilibrado, sin molestias</span></label>
+        <label class="option-label"><input type="radio" name="cuero" value="mixto"><span class="option-text">Mixto — raíz grasa y puntas secas</span></label>
+        <label class="option-label"><input type="radio" name="cuero" value="sensible"><span class="option-text">Sensible — se irrita fácilmente, enrojece o presenta comezón</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Con qué frecuencia necesitas lavar tu cabello?</div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="lavado" value="diario"><span class="option-text">Diario — si no lo lavo se ve muy sucio</span></label>
+        <label class="option-label"><input type="radio" name="lavado" value="cada2"><span class="option-text">Cada 2–3 días — se mantiene bien por ese tiempo</span></label>
+        <label class="option-label"><input type="radio" name="lavado" value="semanal"><span class="option-text">1 vez por semana — aguanta bien varios días</span></label>
+        <label class="option-label"><input type="radio" name="lavado" value="menos"><span class="option-text">Menos de una vez por semana — se mantiene limpio mucho tiempo</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Presentas alguna de las siguientes condiciones? (Puedes marcar varias)</div>
+      <div class="options-grid">
+        <label class="option-label"><input type="checkbox" name="condicion" value="caspa"><span class="option-text">Caspa o descamación</span></label>
+        <label class="option-label"><input type="checkbox" name="condicion" value="caida"><span class="option-text">Caída excesiva</span></label>
+        <label class="option-label"><input type="checkbox" name="condicion" value="comezon"><span class="option-text">Comezón frecuente</span></label>
+        <label class="option-label"><input type="checkbox" name="condicion" value="psoriasis"><span class="option-text">Psoriasis o dermatitis</span></label>
+        <label class="option-label"><input type="checkbox" name="condicion" value="ninguna"><span class="option-text">Ninguna</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: POROSITY & CONDITION -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <span class="section-title">Porosidad y Condición</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cómo absorbe el agua tu cabello?</div>
+      <div class="question-hint">Puedes notar esto al mojar el cabello en la ducha o en una piscina.</div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="porosidad" value="baja"><span class="option-text">Tarda en mojarse y en secarse — el agua resbala</span></label>
+        <label class="option-label"><input type="radio" name="porosidad" value="media"><span class="option-text">Se moja y seca en tiempo normal</span></label>
+        <label class="option-label"><input type="radio" name="porosidad" value="alta"><span class="option-text">Se moja de inmediato pero también pierde hidratación rápido</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cómo describirías la elasticidad de tu cabello?</div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="elasticidad" value="buena"><span class="option-text">Buena — se estira un poco al jalarlo y regresa a su forma</span></label>
+        <label class="option-label"><input type="radio" name="elasticidad" value="media"><span class="option-text">Regular — se rompe con un jalón moderado</span></label>
+        <label class="option-label"><input type="radio" name="elasticidad" value="mala"><span class="option-text">Mala — se quiebra fácilmente al peinarlo o al jalarlo</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cómo se siente la textura de tu cabello al tacto?</div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="textura_tacto" value="suave"><span class="option-text">Suave y sedoso</span></label>
+        <label class="option-label"><input type="radio" name="textura_tacto" value="normal"><span class="option-text">Normal, ni muy suave ni áspero</span></label>
+        <label class="option-label"><input type="radio" name="textura_tacto" value="aspero"><span class="option-text">Áspero o con textura rugosa</span></label>
+        <label class="option-label"><input type="radio" name="textura_tacto" value="esponjoso"><span class="option-text">Esponjoso o con mucho frizz</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: HISTORY -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <span class="section-title">Historial de Tratamientos</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Has realizado alguno de estos procesos químicos en los últimos 12 meses? (Puedes marcar varios)</div>
+      <div class="options-grid">
+        <label class="option-label"><input type="checkbox" name="quimico" value="tinte"><span class="option-text">Coloración / tinte</span></label>
+        <label class="option-label"><input type="checkbox" name="quimico" value="decoloracion"><span class="option-text">Decoloración / mechas</span></label>
+        <label class="option-label"><input type="checkbox" name="quimico" value="permanente"><span class="option-text">Permanente / rizado</span></label>
+        <label class="option-label"><input type="checkbox" name="quimico" value="alisado"><span class="option-text">Alisado químico / keratina</span></label>
+        <label class="option-label"><input type="checkbox" name="quimico" value="ninguno"><span class="option-text">Ninguno</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Usas calor en tu rutina diaria?</div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="calor" value="nunca"><span class="option-text">Nunca — dejo secar al aire siempre</span></label>
+        <label class="option-label"><input type="radio" name="calor" value="a_veces"><span class="option-text">A veces — 1–2 veces por semana</span></label>
+        <label class="option-label"><input type="radio" name="calor" value="frecuente"><span class="option-text">Frecuente — casi todos los días uso secador, plancha o rizador</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cómo calificarías el estado general de tus puntas?</div>
+      <div class="scale-wrap">
+        <div class="scale-row">
+          <input type="range" id="puntasScale" min="1" max="5" value="3" oninput="updateScale(this, 'puntasVal'); updateProgress()">
+          <span class="scale-value" id="puntasVal">3</span>
+        </div>
+        <div class="scale-labels">
+          <span>Muy dañadas / abiertas</span>
+          <span>Excelente estado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: LIFESTYLE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <span class="section-title">Estilo de Vida y Objetivos</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cuál es tu principal preocupación capilar en este momento?</div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="preocupacion" value="brillo"><span class="option-text">Falta de brillo y vida</span></label>
+        <label class="option-label"><input type="radio" name="preocupacion" value="frizz"><span class="option-text">Frizz y dificultad para peinar</span></label>
+        <label class="option-label"><input type="radio" name="preocupacion" value="caida_p"><span class="option-text">Caída y pérdida de densidad</span></label>
+        <label class="option-label"><input type="radio" name="preocupacion" value="resequedad"><span class="option-text">Resequedad y falta de hidratación</span></label>
+        <label class="option-label"><input type="radio" name="preocupacion" value="grasa_p"><span class="option-text">Exceso de grasa en raíz</span></label>
+        <label class="option-label"><input type="radio" name="preocupacion" value="dano"><span class="option-text">Daño por procesos químicos o calor</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">¿Cuánto tiempo dedicas a tu rutina capilar diariamente?</div>
+      <div class="options-list">
+        <label class="option-label"><input type="radio" name="tiempo" value="menos5"><span class="option-text">Menos de 5 minutos — lo más práctico posible</span></label>
+        <label class="option-label"><input type="radio" name="tiempo" value="5_15"><span class="option-text">5 a 15 minutos — rutina básica</span></label>
+        <label class="option-label"><input type="radio" name="tiempo" value="mas15"><span class="option-text">Más de 15 minutos — me gusta cuidar mi cabello</span></label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-text">Notas adicionales del estilista</div>
+      <textarea id="notas" placeholder="Observaciones sobre el estado del cabello, historial relevante, metas del cliente..."></textarea>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button class="btn-primary" onclick="generateResult()">Generar Diagnóstico</button>
+    <button class="btn-secondary" onclick="resetForm()">Limpiar Formulario</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-section" id="resultSection">
+    <div class="result-label">Diagnóstico Capilar</div>
+    <div class="result-type" id="resultType">—</div>
+    <div class="result-desc" id="resultDesc">—</div>
+    <div class="result-tags" id="resultTags"></div>
+    <div class="recommendations-title">Recomendaciones del Especialista</div>
+    <ul class="recommendations-list" id="resultRecs"></ul>
+    <button class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+
+  <div class="footer-note">
+    Evaluación capilar profesional · Uso exclusivo del especialista en cabello
+  </div>
+
+</div>
+
+<script>
+  // Set today's date
+  document.getElementById('evalDate').valueAsDate = new Date();
+
+  function updateScale(input, valId) {
+    document.getElementById(valId).textContent = input.value;
+    const pct = ((input.value - input.min) / (input.max - input.min)) * 100;
+    input.style.background = `linear-gradient(to right, var(--gold) ${pct}%, var(--border) ${pct}%)`;
+  }
+
+  function updateProgress() {
+    const required = ['forma', 'cuero'];
+    const all = ['forma', 'grosor', 'densidad', 'cuero', 'lavado', 'porosidad', 'elasticidad', 'textura_tacto', 'calor', 'preocupacion', 'tiempo'];
+    let filled = 0;
+    all.forEach(name => {
+      if (document.querySelector(`[name="${name}"]:checked`)) filled++;
+    });
+    const pct = Math.round((filled / all.length) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+
+  document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => {
+    el.addEventListener('change', updateProgress);
+  });
+
+  function getVal(name) {
+    const el = document.querySelector(`[name="${name}"]:checked`);
+    return el ? el.value : null;
+  }
+
+  function generateResult() {
+    const clientName = document.getElementById('clientName').value.trim();
+    if (!clientName) {
+      alert('Por favor, ingresa el nombre del cliente antes de generar el diagnóstico.');
+      return;
+    }
+
+    const forma = getVal('forma');
+    const grosor = getVal('grosor');
+    const cuero = getVal('cuero');
+    const porosidad = getVal('porosidad');
+    const elasticidad = getVal('elasticidad');
+    const puntas = parseInt(document.getElementById('puntasScale').value);
+    const preocupacion = getVal('preocupacion');
+    const quimicos = [...document.querySelectorAll('[name="quimico"]:checked')].map(e => e.value);
+    const calor = getVal('calor');
+
+    if (!forma || !cuero) {
+      alert('Por favor completa al menos el tipo de forma y la condición del cuero cabelludo.');
+      return;
+    }
+
+    // Build diagnosis
+    let tipo = '';
+    let desc = '';
+    let tags = [];
+    let recs = [];
+
+    // Main type
+    const formaMap = {
+      liso: 'Liso', ondulado: 'Ondulado', rizado: 'Rizado',
+      muy_rizado: 'Muy Rizado (Coily)', afro: 'Afro / Kinky'
+    };
+    tipo = formaMap[forma] || 'Cabello';
+    if (grosor) {
+      const gMap = { fino: '· Fino', medio: '· Mediano', grueso: '· Grueso' };
+      tipo += ' ' + (gMap[grosor] || '');
+    }
+
+    // Damage level
+    const dañado = (quimicos.length > 1 && !quimicos.includes('ninguno')) ||
+                   calor === 'frecuente' || puntas <= 2 || elasticidad === 'mala';
+    const porAlta = porosidad === 'alta';
+
+    if (dañado) {
+      tipo += ' — Con Daño';
+      tags.push('Cabello Dañado');
+    }
+    if (porAlta) tags.push('Porosidad Alta');
+    if (porosidad === 'baja') tags.push('Porosidad Baja');
+    if (cuero === 'graso') tags.push('Cuero Graso');
+    if (cuero === 'seco') tags.push('Cuero Seco');
+    if (cuero === 'sensible') tags.push('Cuero Sensible');
+
+    // Description
+    desc = `${clientName} presenta cabello de tipo ${(formaMap[forma] || '').toLowerCase()}`;
+    if (grosor) desc += ` con hebra ${grosor}`;
+    desc += '. ';
+
+    if (cuero === 'graso') desc += 'El cuero cabelludo tiende a la sobreproducción de sebo, lo que genera apariencia de cabello opaco rápidamente. ';
+    else if (cuero === 'seco') desc += 'El cuero cabelludo presenta sequedad, lo que puede manifestarse en tensión o descamación leve. ';
+    else if (cuero === 'mixto') desc += 'El cuero cabelludo es mixto, con exceso de sebo en la raíz y sequedad en las puntas. ';
+    else if (cuero === 'sensible') desc += 'El cuero cabelludo es sensible y requiere productos de fórmula suave y libre de irritantes. ';
+
+    if (porAlta) desc += 'La alta porosidad indica que la cutícula está levantada, lo que facilita la absorción pero también la pérdida rápida de humedad. ';
+    if (porosidad === 'baja') desc += 'La baja porosidad sugiere cutícula muy cerrada; los productos nutritivos necesitan calor suave para penetrar. ';
+
+    if (dañado) desc += 'Se detecta daño estructural que requiere tratamiento de reconstrucción prioritario.';
+
+    // Recommendations
+    if (cuero === 'graso') {
+      recs.push('Usar champús equilibrantes o para cuero graso, sin siliconas pesadas.');
+      recs.push('Evitar aplicar acondicionador en la raíz; concentrarlo en medios y puntas.');
+    }
+    if (cuero === 'seco' || cuero === 'mixto') {
+      recs.push('Incorporar aceites o sueros nutritivos en el ritual semanal.');
+      recs.push('Hidratación profunda al menos una vez por semana con mascarilla humectante.');
+    }
+    if (cuero === 'sensible') {
+      recs.push('Optar por líneas hipoalergénicas, sin sulfatos ni fragancias fuertes.');
+    }
+    if (porAlta) {
+      recs.push('Utilizar selladores de cutícula (por ej. enjuagues ácidos o aceites de coco/argán) al finalizar el lavado.');
+      recs.push('Evitar agua muy caliente al lavar; terminar con agua fría para cerrar la cutícula.');
+    }
+    if (porosidad === 'baja') {
+      recs.push('Aplicar mascarillas con calor suave (gorro térmico) para mejorar la absorción de nutrientes.');
+    }
+    if (dañado || puntas <= 2) {
+      recs.push('Programar tratamiento de reconstrucción con proteínas (queratina hidrolizada o aminoácidos).');
+      recs.push('Recorte de puntas abiertas para evitar que el daño avance hacia el tallo.');
+      recs.push('Reducir el uso de calor directo o usar protector térmico siempre.');
+    }
+    if (forma === 'rizado' || forma === 'muy_rizado' || forma === 'afro') {
+      recs.push('Lavar con método co-wash o champú sin sulfatos para preservar la definición del rizo.');
+      recs.push('Aplicar productos sin enjuague (leave-in) mientras el cabello está húmedo para potenciar la definición.');
+    }
+    if (preocupacion === 'frizz') {
+      recs.push('Incorporar sérums antihumedad y evitar tocar el cabello mientras seca.');
+    }
+    if (preocupacion === 'caida_p') {
+      recs.push('Evaluar tratamiento capilar con activos estimulantes (biotina, cafeína, minoxidil tópico si aplica).');
+    }
+    if (recs.length === 0) {
+      recs.push('Mantener la rutina actual con productos adecuados al tipo de cabello.');
+      recs.push('Consultar con el especialista en cada visita para ajustar el protocolo.');
+    }
+
+    // Render
+    document.getElementById('resultType').textContent = tipo;
+    document.getElementById('resultDesc').textContent = desc;
+
+    const tagsEl = document.getElementById('resultTags');
+    tagsEl.innerHTML = tags.map(t => `<span class="result-tag">${t}</span>`).join('');
+
+    const recsEl = document.getElementById('resultRecs');
+    recsEl.innerHTML = recs.map(r => `<li>${r}</li>`).join('');
+
+    const rs = document.getElementById('resultSection');
+    rs.classList.add('visible');
+    rs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetForm() {
+    if (!confirm('¿Seguro que deseas limpiar todo el formulario?')) return;
+    document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientAge').value = '';
+    document.getElementById('clientPhone').value = '';
+    document.getElementById('stylistName').value = '';
+    document.getElementById('notas').value = '';
+    document.getElementById('evalDate').valueAsDate = new Date();
+    document.getElementById('puntasScale').value = 3;
+    updateScale(document.getElementById('puntasScale'), 'puntasVal');
+    document.getElementById('resultSection').classList.remove('visible');
+    document.getElementById('progressBar').style.width = '0%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Init range
+  updateScale(document.getElementById('puntasScale'), 'puntasVal');
+</script>
+
+</body>
+</html>
